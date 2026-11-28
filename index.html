@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>ReservaYa · Reservas en Línea</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📅%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="integracion.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Login / Registro -->
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="card login-card" autocomplete="off">
+      <h1>📅 ReservaYa</h1>
+      <p class="muted">Reserva tu mesa en línea</p>
+      <label>Correo
+        <input id="login-email" type="email" maxlength="80" required>
+      </label>
+      <label>Contraseña
+        <input id="login-pass" type="password" maxlength="64" required>
+      </label>
+      <button type="submit" class="btn primary">Ingresar</button>
+      <p id="login-msg" class="msg"></p>
+      <p class="muted">¿No tienes cuenta? <button type="button" id="go-register" class="link-btn">Regístrate</button></p>
+      <details class="demo">
+        <summary>Usuario de prueba</summary>
+        <p>cliente@demo.com / Cliente123!</p>
+      </details>
+    </form>
+
+    <form id="register-form" class="card login-card hidden" autocomplete="off">
+      <h1>📅 Crear cuenta</h1>
+      <label>Nombre completo
+        <input id="reg-name" type="text" maxlength="60" required>
+      </label>
+      <label>Correo
+        <input id="reg-email" type="email" maxlength="80" required>
+      </label>
+      <label>Contraseña
+        <input id="reg-pass" type="password" maxlength="64" required>
+      </label>
+      <label>Confirmar contraseña
+        <input id="reg-pass2" type="password" maxlength="64" required>
+      </label>
+      <p class="muted">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</p>
+      <button type="submit" class="btn primary">Crear cuenta</button>
+      <p id="reg-msg" class="msg"></p>
+      <p class="muted">¿Ya tienes cuenta? <button type="button" id="go-login" class="link-btn">Inicia sesión</button></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">📅 ReservaYa</div>
+      <nav id="nav"></nav>
+      <div class="session">
+        <span id="session-info"></span>
+        <button id="logout" class="btn small">Salir</button>
+      </div>
+    </header>
+    <main id="main" class="container"></main>
+  </section>
+
+  <footer class="footer">ReservaYa · Sistema B · Desarrollo de Software Seguro · UDLA</footer>
+</body>
+</html>
